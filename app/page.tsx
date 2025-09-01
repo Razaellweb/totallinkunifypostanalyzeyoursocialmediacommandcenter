@@ -1,270 +1,292 @@
-// TODO: Add SEO meta tags and finalize ARIA/Accessibility passes
-'use client'
-import React from 'react'
-import Link from 'next/link'
-import { Button } from '@/components/ui/button'
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { CheckCircle, BarChart2, Timer, Users, Star, ArrowRight } from 'lucide-react'
+"use client";
+import React from "react";
+import Link from "next/link";
+import { Button } from "../components/ui/button";
+import { Avatar, AvatarImage, AvatarFallback } from "../components/ui/avatar";
+import { BadgeCheck, BarChart2, Users, Layers, Send } from "lucide-react";
 
-const testimonials = [
+const FEATURES = [
   {
-    name: 'Ava Johnson',
-    handle: '@ava_theinfluencer',
-    text: 'I run ten+ accounts and TotalLink is the only tool that keeps me sane.',
-    avatar: 'https://randomuser.me/api/portraits/women/68.jpg',
+    icon: <Layers className="text-blue-500 w-6 h-6" />,
+    title: "Unified Dashboard",
+    description: "Manage all your social accounts from one place, no switching browser tabs."
   },
   {
-    name: 'Liam Chen',
-    handle: '@liam_grows',
-    text: 'Scheduling and analytics in one spot? Game changer for my business.',
-    avatar: 'https://randomuser.me/api/portraits/men/29.jpg',
+    icon: <Send className="text-blue-500 w-6 h-6" />,
+    title: "Automated Scheduling",
+    description: "Plan posts ahead, go live when your audience is online—automatically."
   },
   {
-    name: 'Priya Patel',
-    handle: '@priyadigital',
-    text: "I've tried them all. TotalLink’s dashboard is the fastest and cleanest.",
-    avatar: 'https://randomuser.me/api/portraits/women/44.jpg',
+    icon: <BarChart2 className="text-blue-500 w-6 h-6" />,
+    title: "In-depth Analytics",
+    description: "Track engagement and growth across platforms with easy-to-understand stats."
   },
-]
+  {
+    icon: <Users className="text-blue-500 w-6 h-6" />,
+    title: "Effortless Switching",
+    description: "Quickly toggle between multiple brand and personal accounts without re-authenticating."
+  },
+];
 
-const faqs = [
+const TESTIMONIALS = [
   {
-    q: 'Is there a free trial available?',
-    a: 'Yes! Every new account gets a 14-day free trial – no credit card required.',
+    name: "Samantha Lee",
+    handle: "@samleecreates",
+    quote: "TotalLink cut my posting effort in half. I can finally stay on top of all my socials and dive deep into what works!",
+    avatar: "https://randomuser.me/api/portraits/women/68.jpg"
   },
   {
-    q: 'Which platforms are supported?',
-    a: 'TotalLink works with Twitter, Facebook, Instagram, LinkedIn, and more.',
-  },
-  {
-    q: 'Is this safe for my accounts?',
-    a: 'We use OAuth and strong encryption – you’re always in control.',
-  },
-  {
-    q: 'Can I cancel anytime?',
-    a: 'Absolutely. There are no lock-ins and no hidden fees.',
-  },
-]
+    name: "Chris Nguyen",
+    handle: "@chris4marketing",
+    quote: "A gamechanger for my agency. Scheduling posts and reviewing analytics is now a breeze. Clients love the results.",
+    avatar: "https://randomuser.me/api/portraits/men/34.jpg"
+  }
+];
 
-const features = [
+const FAQS = [
   {
-    icon: <Users className="w-6 h-6 text-blue-600" aria-hidden="true" />, 
-    title: 'Unified Dashboard',
-    desc: 'See all your accounts and stats in one place with zero clutter.'
+    q: "Which platforms does TotalLink support?",
+    a: "You can connect Facebook, Instagram, Twitter/X, LinkedIn, and TikTok accounts. More coming soon!"
   },
   {
-    icon: <CheckCircle className="w-6 h-6 text-blue-600" aria-hidden="true" />, 
-    title: 'Cross-Platform Posting',
-    desc: 'Post everywhere at once. Reach your audience wherever they are.'
+    q: "Is TotalLink safe to use?",
+    a: "Absolutely. We use secure, industry-standard API integrations and never post without your permission."
   },
   {
-    icon: <BarChart2 className="w-6 h-6 text-blue-600" aria-hidden="true" />, 
-    title: 'Advanced Analytics',
-    desc: 'Built-in insights to help you grow smarter and faster.'
+    q: "Do you offer a free trial?",
+    a: "Yes—all new users enjoy a 14-day free trial with full feature access."
   },
   {
-    icon: <Timer className="w-6 h-6 text-blue-600" aria-hidden="true" />, 
-    title: 'Automated Scheduling',
-    desc: 'Plan ahead and let TotalLink post for you at optimal times.'
-  },
-]
+    q: "Can I cancel anytime?",
+    a: "Yes! No contracts, cancel or change your plan at any time from your dashboard."
+  }
+];
 
 export default function LandingPage() {
   return (
-    <main className="bg-white dark:bg-[#111827] relative min-h-screen w-full text-gray-900 dark:text-gray-100">
-      {/* SEO Meta Tags */}
-      <head>
-        <title>TotalLink – Master Your Social Media in One Place</title>
-        <meta name="description" content="TotalLink unifies social media management, allowing users to control multiple accounts, post across platforms, schedule content, and track engagement—all from a single dashboard." />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </head>
-      {/* Navbar */}
-      <header className="sticky top-0 left-0 z-50 w-full bg-white/90 dark:bg-[#111827]/90 backdrop-blur supports-[backdrop-filter]:bg-white/80 border-b border-gray-100 dark:border-gray-800 transition">
-        <nav className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 h-16" aria-label="Main navigation">
-          <Link href="/" aria-label="TotalLink Home" className="flex items-center gap-2 group">
-            <span aria-hidden="true" className="inline-block w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-500 to-indigo-500 flex items-center justify-center text-white font-extrabold text-xl shadow-md group-hover:scale-105 transition transform duration-150">TL</span>
-            <span className="font-semibold text-lg tracking-tight text-gray-900 dark:text-white">TotalLink</span>
+    <div className="min-h-screen bg-white dark:bg-[#111827] flex flex-col font-inter">
+      {/* --- Navbar --- */}
+      <nav
+        className="w-full px-6 sm:px-8 py-5 flex items-center justify-between bg-white dark:bg-[#111827] border-b border-gray-100 dark:border-blue-950/40"
+        aria-label="Main navigation"
+      >
+        <Link href="/" className="flex items-center space-x-2 focus:outline-none" aria-label="TotalLink Home">
+          <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center shadow-sm">
+            <Layers className="text-white w-5 h-5" aria-hidden="true" />
+          </div>
+          <span className="font-bold text-lg text-gray-800 dark:text-white tracking-tight">TotalLink</span>
+        </Link>
+        <div className="flex gap-2">
+          <Link href="/signup" aria-label="Sign up">
+            <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white px-4 font-semibold transition-all duration-150 shadow-sm">Sign Up</Button>
           </Link>
-          <div className="flex gap-3 text-sm">
-            <Link href="/signin" className="inline-flex items-center justify-center rounded-md px-3 py-1.5 font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-[#222a36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 transition">Sign In</Link>
-            <Link href="/signup" passHref legacyBehavior>
-              <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white shadow px-5 py-2 text-base rounded-md">Start Free Trial</Button>
-            </Link>
-          </div>
-        </nav>
-      </header>
-
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden py-16 md:py-28 bg-gradient-to-br from-blue-50 via-blue-100 to-white dark:from-[#111827] dark:via-[#161e31] dark:to-[#1f2937] min-h-[65vh] flex items-center border-b border-gray-100 dark:border-gray-800">
-        <div className="absolute inset-0 pointer-events-none z-0">
-          {/* Animated Blob Visual Background – Accessible, Hidden from Screen Readers */}
-          <svg aria-hidden="true" className="absolute right-[-10vw] top-[-10vw] opacity-30 w-[520px] h-[520px] ", fill="none" viewBox="0 0 640 640"><circle cx="320" cy="320" r="320" fill="url(#hero-blob)" /></svg>
-          <svg aria-hidden="true" className="absolute left-[-20vw] bottom-[-12vw] opacity-20 blur-lg w-[400px] h-[400px]" fill="none" viewBox="0 0 512 512"><circle cx="256" cy="256" r="256" fill="url(#hero-blob2)" /></svg>
-          <svg className="sr-only">
-            <defs>
-              <linearGradient id="hero-blob" x1="0" y1="0" x2="1" y2="1">
-                <stop stopColor="#3b82f6" />
-                <stop offset="1" stopColor="#a5b4fc" />
-              </linearGradient>
-              <linearGradient id="hero-blob2" x1="0" y1="0" x2="1" y2="1">
-                <stop stopColor="#6366f1" />
-                <stop offset="1" stopColor="#38bdf8" />
-              </linearGradient>
-            </defs>
-          </svg>
+          <Link href="/signin" aria-label="Sign in">
+            <Button size="sm" variant="outline" className="border-blue-400 text-blue-700 dark:text-blue-300 px-4 font-medium transition-all duration-150">Sign In</Button>
+          </Link>
         </div>
-        <div className="relative z-10 max-w-7xl mx-auto flex flex-col items-center md:flex-row gap-10 md:gap-16 px-4 sm:px-8">
-          {/* Left hero content */}
-          <div className="flex-1 flex flex-col gap-6 md:gap-8 items-center md:items-start text-center md:text-left">
-            <h1 className="font-extrabold text-4xl sm:text-5xl lg:text-6xl bg-gradient-to-br from-blue-800 via-blue-500 to-indigo-700 bg-clip-text text-transparent leading-tight tracking-tight">Master Your Social Media<br className="hidden sm:inline" /> in One Place</h1>
-            <p className="text-lg sm:text-xl max-w-xl text-gray-700 dark:text-gray-300 font-medium">TotalLink lets you control all your social accounts, post everywhere, and track everything—all in one unified, friendly dashboard.</p>
-            <div className="flex gap-3 mt-2">
-              <Link href="/signup" passHref legacyBehavior>
-                <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg px-7 py-3 text-lg rounded-md animate-bounce-short focus-visible:outline focus-visible:outline-blue-500 focus-visible:ring focus-visible:ring-blue-100 dark:focus-visible:ring-blue-900">
-                  Start Your Free Trial
-                  <ArrowRight className="ml-2 w-5 h-5" aria-hidden="true" />
-                </Button>
-              </Link>
-            </div>
-            {/* Social Proof: Avatars */}
-            <div className="flex items-center gap-2 mt-5" aria-label="Joined by over 30,000 users">
-              {[...Array(5)].map((_,i)=> (
-                <Avatar key={i} className="w-8 h-8 border-2 border-white dark:border-[#1f2937] shadow-sm -ml-2 first:ml-0 transition-transform hover:scale-110">
-                  <AvatarImage src={`https://randomuser.me/api/portraits/${i%2===0 ? 'men':'women'}/${30+i*7}.jpg`} alt="TotalLink user avatar" />
-                  <AvatarFallback>U</AvatarFallback>
-                </Avatar>
-              ))}
-              <span className="ml-3 text-gray-500 dark:text-gray-400 text-sm font-medium">30,000+ users joined</span>
+      </nav>
+
+      {/* --- Hero Section --- */}
+      <section className="relative w-full px-6 sm:px-10 pt-16 pb-20 md:pb-28 bg-white dark:bg-[#111827] overflow-x-hidden">
+        {/* background gradient blob */}
+        <div aria-hidden="true" className="absolute -z-10 top-[15%] left-1/2 -translate-x-1/2 w-[600px] h-[350px] blur-3xl bg-gradient-to-r from-blue-400/30 via-blue-200/10 to-blue-600/30 rounded-full opacity-70" />
+        <div className="max-w-3xl mx-auto flex flex-col items-center text-center">
+          <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold text-gray-900 dark:text-white leading-tight tracking-tight" style={{fontFamily: 'Inter, Geist Mono, sans-serif'}}>Unify, Post, Analyze<br className="hidden md:inline-block"/> <span className="text-blue-600">Your Social Media Command Center</span></h1>
+          <p className="mt-6 max-w-[90vw] sm:max-w-md xl:max-w-lg text-[1.1rem] sm:text-lg text-gray-700 dark:text-gray-200 font-medium" style={{fontFamily: 'Inter, Geist Mono, sans-serif'}}>TotalLink lets you seamlessly manage all your social media accounts in one place. Effortlessly schedule, post, and track analytics across platforms like Facebook, Instagram, Twitter, LinkedIn, and TikTok.</p>
+          <Link href="/signup" aria-label="Start Free Trial" className="mt-8">
+            <Button size="lg" className="bg-blue-600 hover:bg-blue-700 px-10 py-5 text-lg rounded-xl shadow-lg font-bold transition-all duration-200 ease-in-out focus:ring-4 focus:ring-blue-200 dark:focus:ring-blue-800">
+              Start Free Trial
+            </Button>
+          </Link>
+          {/* Visual: device mockup illustration */}
+          <div className="mt-12 w-full flex justify-center">
+            <div className="relative w-full max-w-xs sm:max-w-sm md:max-w-md aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-blue-100 dark:border-blue-900 bg-gradient-to-br from-blue-100/60 to-blue-300/30 dark:from-[#223457]/70 dark:to-blue-900/10">
+              {/* Minimal dashboard preview example */}
+              <div className="absolute inset-0 flex flex-col px-7 py-6 gap-3 justify-center animate-fadeInUp">
+                <div className="flex items-center gap-2">
+                  <span className="w-6 h-6 bg-blue-500/90 rounded-full flex items-center justify-center"><Send className="text-white w-4 h-4" /></span>
+                  <span className="text-md font-bold text-gray-700 dark:text-blue-200 tracking-tight">Scheduled Post</span>
+                </div>
+                <div className="flex justify-between items-center mt-2">
+                  <span className="bg-blue-200 text-blue-900 rounded px-2 py-[2px] text-xs font-medium">Instagram</span>
+                  <span className="text-xs text-gray-500 font-mono">09:00 AM</span>
+                </div>
+                <div className="h-2 w-full rounded bg-gradient-to-r from-blue-400 via-blue-300 to-blue-500 animate-pulse" />
+                <div className="flex mt-1 gap-2 flex-wrap">
+                  <span className="bg-gray-200 dark:bg-blue-800 text-gray-800 dark:text-blue-100 rounded-full px-2 py-[2px] text-xs font-mono">#launch</span>
+                  <span className="bg-gray-200 dark:bg-blue-800 text-gray-800 dark:text-blue-100 rounded-full px-2 py-[2px] text-xs font-mono">#socialmedia</span>
+                </div>
+                <div className="flex items-center justify-end gap-2 text-blue-500 mt-3">
+                  <BarChart2 className="w-4 h-4" />
+                  <span className="font-bold text-blue-700 dark:text-blue-100 text-xs">Analytics</span>
+                </div>
+              </div>
+              {/* Border highlight accent */}
+              <div className="absolute inset-0 rounded-2xl ring-2 ring-blue-400/15 pointer-events-none animate-fadeInOut" />
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Hero Visual (Dashboard Mockup) */}
-          <div className="flex-1 md:min-w-[360px] md:max-w-md lg:max-w-lg flex justify-center items-center">
-            <div className="relative w-full max-w-[390px] rounded-3xl bg-white dark:bg-[#181f2c] border border-gray-200 dark:border-gray-800 shadow-2xl p-6 overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
-              <div className="absolute -top-2 -right-2 text-xs bg-blue-500 text-white px-4 py-1 rounded-full font-bold shadow-sm animate-pulse">LIVE DEMO</div>
-              {/* Simple dashboard lines for demo visual */}
-              <div className="space-y-2 mt-4">
-                <div className="w-3/5 h-3 bg-blue-100 rounded" />
-                <div className="w-full h-4 bg-blue-500/90 rounded mb-2" />
-                <div className="flex gap-2">
-                  <div className="w-1/2 h-3 bg-indigo-200 rounded" />
-                  <div className="w-1/4 h-3 bg-blue-200 rounded" />
+      {/* --- Social Proof --- */}
+      <section
+        className="w-full py-8 px-6 sm:px-10 bg-gradient-to-r from-white via-blue-100/30 to-white dark:from-[#111827] dark:via-blue-800/10 dark:to-[#111827] border-b border-gray-100 dark:border-blue-950"
+        aria-label="Social proof"
+      >
+        <div className="max-w-5xl mx-auto flex flex-col items-center gap-4 text-center">
+          <div className="flex flex-wrap justify-center gap-6 sm:gap-12">
+            <div className="flex flex-col items-center">
+              <span className="text-2xl font-bold text-blue-600">+14,000</span>
+              <span className="text-gray-500 dark:text-gray-300 text-sm">Active users</span>
+            </div>
+            <div className="flex flex-col items-center">
+              <span className="text-2xl font-bold text-blue-600">120M</span>
+              <span className="text-gray-500 dark:text-gray-300 text-sm">Posts scheduled</span>
+            </div>
+            <div className="flex flex-col items-center">
+              <span className="text-2xl font-bold text-blue-600">5</span>
+              <span className="text-gray-500 dark:text-gray-300 text-sm">Platforms supported</span>
+            </div>
+            <div className="flex flex-col items-center">
+              <span className="text-2xl font-bold text-blue-600"><BadgeCheck className="inline w-5 h-5 mb-1 text-blue-600 align-[-1px]" /></span>
+              <span className="text-gray-500 dark:text-gray-300 text-sm">Trusted by pros</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- Features & Benefits --- */}
+      <section className="w-full py-20 px-6 sm:px-10 bg-white dark:bg-[#121b2a]" aria-label="Features">
+        <div className="max-w-5xl mx-auto flex flex-col items-center">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-6 text-center">
+            Everything you need to rule your social campaigns
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 w-full mt-8">
+            {FEATURES.map((f, i) => (
+              <div
+                key={f.title}
+                className="flex flex-col items-center bg-gradient-to-tr from-white via-blue-50/40 to-blue-100/10 dark:from-[#19223a] dark:to-[#0a1023] rounded-xl p-6 shadow-md hover:shadow-xl border border-blue-100 dark:border-blue-900 transition-shadow duration-200"
+                tabIndex={0} aria-label={f.title}
+              >
+                <div className="mb-3">{f.icon}</div>
+                <span className="font-semibold text-lg text-gray-800 dark:text-blue-200 mb-2 text-center">{f.title}</span>
+                <span className="text-gray-600 dark:text-gray-300 text-sm text-center">{f.description}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* --- How it works (minimal) --- */}
+      <section className="w-full py-12 px-6 sm:px-10 bg-blue-50/40 dark:bg-blue-900/10" aria-label="How TotalLink works">
+        <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-10 md:gap-16 items-center justify-center">
+          <div className="flex-1 flex flex-col gap-3">
+            <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-blue-100 mb-2">How it works</h3>
+            <ol className="list-decimal pl-5 text-gray-700 dark:text-gray-200">
+              <li className="mb-1"><strong>Connect</strong> your social accounts securely</li>
+              <li className="mb-1"><strong>Plan</strong> your posts in a unified calendar</li>
+              <li className="mb-1"><strong>Publish</strong> everywhere with a single click</li>
+              <li><strong>Track</strong> performance insights and repeat what works</li>
+            </ol>
+          </div>
+          <div className="flex-1 flex items-center justify-center">
+            <div className="rounded-xl border border-blue-100 dark:border-blue-800 bg-white/80 dark:bg-blue-950/50 shadow-lg p-6 flex flex-col gap-3 min-w-[230px] max-w-xs w-full animate-fadeInUp">
+              <div className="flex gap-2 items-center justify-center">
+                <Avatar>
+                  <AvatarImage src="https://randomuser.me/api/portraits/men/91.jpg" alt="Friendly User" />
+                  <AvatarFallback>JD</AvatarFallback>
+                </Avatar>
+                <div className="flex flex-col">
+                  <span className="text-gray-900 dark:text-gray-100 font-semibold text-sm">Jamie Doe</span>
+                  <span className="text-gray-500 dark:text-gray-400 text-xs">Content Creator</span>
                 </div>
-                <div className="h-16 bg-gradient-to-r from-blue-100 via-blue-50 via-45% to-transparent rounded-2xl my-2" />
-                <div className="flex gap-2">
-                  <div className="w-1/6 h-2 bg-gray-100 rounded" />
-                  <div className="w-1/4 h-2 bg-blue-100 rounded" />
-                  <div className="w-3/6 h-2 bg-indigo-100 rounded" />
-                </div>
-                <div className="flex justify-between mt-2">
-                  <div className="w-2/5 h-4 bg-blue-300 rounded" />
-                  <div className="w-1/5 h-4 bg-indigo-200 rounded" />
-                </div>
+              </div>
+              <div className="text-[.97rem] mt-2 text-gray-700 dark:text-gray-200">
+                "TotalLink really makes running multiple accounts painless. Set it, forget it, grow!"
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* FEATURES SECTION */}
-      <section id="features" className="py-16 md:py-24 px-4 sm:px-8 max-w-7xl mx-auto">
-        <div className="mb-12 text-center">
-          <span className="inline-block rounded-full px-3 py-1 text-xs font-semibold bg-blue-100 text-blue-700 dark:bg-blue-700/20 dark:text-blue-300 uppercase tracking-wide">Why TotalLink?</span>
-          <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">One Dashboard. Total Control.</h2>
-          <p className="mt-3 max-w-3xl mx-auto text-lg text-gray-500 dark:text-gray-300">Unify, schedule, analyze, and grow—all your social power moves in one beautiful platform.</p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-6">
-          {features.map(f => (
-            <div key={f.title} className="flex flex-col items-center text-center bg-white dark:bg-[#171e2a] border border-gray-100 dark:border-gray-800 rounded-2xl shadow-sm p-6 transition-transform hover:-translate-y-1.5 hover:shadow-lg focus-within:shadow-lg group" tabIndex={0} aria-label={f.title}>
-              <div className="mb-4">{f.icon}</div>
-              <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">{f.title}</h3>
-              <p className="text-gray-600 dark:text-gray-400 text-base font-medium">{f.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* SOCIAL PROOF (The "As featured in ...", and Testimonials) */}
-      <section className="py-10 px-4 sm:px-8 bg-blue-50 dark:bg-[#182544] border-y border-blue-100 dark:border-blue-900">
-        <div className="max-w-4xl mx-auto text-center mb-8">
-          <span className="text-sm font-semibold text-blue-600 dark:text-blue-300 tracking-wide uppercase">Trusted by creators, brands, and agencies</span>
-        </div>
-        <div className="flex flex-col md:flex-row gap-8 md:gap-6 justify-center items-center max-w-5xl mx-auto">
-          {testimonials.map((t, idx) => (
-            <div key={t.name} className="flex flex-col items-center bg-white dark:bg-[#151f2e] shadow-md border border-gray-100 dark:border-gray-800 rounded-2xl md:min-w-[280px] max-w-[340px] p-6 mx-auto mb-4 md:mb-0 transition-transform hover:-translate-y-1 focus-within:scale-105 group" tabIndex={0}>
-              <Avatar className="w-14 h-14 mb-2">
-                <AvatarImage src={t.avatar} alt={t.name+" avatar"} />
-                <AvatarFallback>{t.name.slice(0,1)}</AvatarFallback>
-              </Avatar>
-              <div className="font-semibold text-gray-900 dark:text-blue-50">{t.name}</div>
-              <div className="text-xs text-blue-600 dark:text-blue-200 font-mono mb-2">{t.handle}</div>
-              <div className="text-gray-600 dark:text-gray-300 text-sm ">“{t.text}”</div>
-            </div>
-          ))}
+      {/* --- Testimonials --- */}
+      <section className="w-full py-16 px-6 sm:px-10 bg-white dark:bg-[#121b2a]" aria-label="User testimonials">
+        <div className="max-w-5xl mx-auto">
+          <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white text-center mb-10">What our users are saying</h3>
+          <div className="flex flex-col md:flex-row gap-8 items-stretch justify-center">
+            {TESTIMONIALS.map((t) => (
+              <div
+                key={t.name}
+                className="flex-1 bg-gradient-to-br from-white via-blue-100/30 to-white dark:from-blue-900/20 dark:to-[#182241] rounded-xl p-7 border border-blue-100 dark:border-blue-900 shadow-md hover:shadow-lg transition-shadow duration-200 flex flex-col gap-5"
+              >
+                <div className="flex gap-3 items-center">
+                  <Avatar>
+                    <AvatarImage src={t.avatar} alt={`Photo of ${t.name}`} />
+                    <AvatarFallback>{t.name[0]}</AvatarFallback>
+                  </Avatar>
+                  <div className="flex flex-col">
+                    <span className="font-semibold text-gray-900 dark:text-blue-100 text-sm">{t.name}</span>
+                    <span className="text-gray-500 dark:text-gray-400 text-xs">{t.handle}</span>
+                  </div>
+                </div>
+                <div className="text-gray-700 dark:text-gray-200 text-base">“{t.quote}”</div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* PRICING SECTION */}
-      <section id="pricing" className="py-16 md:py-24 px-4 sm:px-8 max-w-5xl mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">Simple Pricing for Serious Creators</h2>
-          <p className="mt-3 text-lg text-gray-500 dark:text-gray-300">The right tools. One friendly price. No contracts or surprises.</p>
+      {/* --- FAQ --- */}
+      <section className="w-full py-14 px-6 sm:px-10 bg-blue-50/40 dark:bg-blue-900/10" aria-label="Frequently asked questions">
+        <div className="max-w-4xl mx-auto">
+          <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-blue-100 mb-8 text-center">Frequently Asked Questions</h3>
+          <div className="divide-y divide-blue-200 dark:divide-blue-900 rounded-xl bg-white/80 dark:bg-blue-950/50">
+            {FAQS.map((faq, idx) => (
+              <details key={faq.q} className="group py-5 px-7 cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors">
+                <summary className="text-gray-800 dark:text-white font-semibold group-open:text-blue-700 dark:group-open:text-blue-300 text-base outline-none focus:underline focus:outline-none">{faq.q}</summary>
+                <div className="mt-2 text-gray-600 dark:text-blue-100 text-[0.98rem]">{faq.a}</div>
+              </details>
+            ))}
+          </div>
         </div>
-        {/* Pricing Card */}
-        <div className="flex flex-col gap-10 md:flex-row justify-center items-stretch md:items-center md:gap-8">
-          <div className="flex-1 bg-white dark:bg-[#161e28] border border-gray-100 dark:border-gray-800 rounded-2xl shadow-md max-w-md mx-auto p-8 flex flex-col items-center text-center">
-            <span className="bg-blue-600/10 text-blue-700 dark:bg-blue-700/20 dark:text-blue-300 px-4 py-1.5 rounded-full text-xs font-semibold uppercase mb-4 tracking-wide">Most Popular</span>
-            <div className="flex flex-row items-end justify-center mb-3">
-              <span className="text-5xl font-extrabold text-blue-600 dark:text-blue-400">$19</span>
-              <span className="ml-2 mb-[7px] text-lg text-gray-600 dark:text-gray-300 font-medium">/mo</span>
-            </div>
-            <div className="mb-6 text-gray-500 dark:text-gray-300 text-[1.08rem]">Unlimited accounts, unlimited posts, analytics, all features included.</div>
-            <Link href="/signup" passHref legacyBehavior>
-              <Button size="lg" className="w-full text-lg px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-md shadow mt-2">Start Your Free Trial</Button>
+      </section>
+
+      {/* --- Download App & CTA --- */}
+      <section className="w-full py-12 px-6 sm:px-10 bg-white dark:bg-[#121b2a] border-t border-gray-100 dark:border-blue-950" aria-label="Get the app">
+        <div className="max-w-5xl mx-auto flex flex-col items-center text-center gap-5">
+          <h4 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Ready to unify your social workflow?</h4>
+          <p className="text-lg text-gray-700 dark:text-blue-100 max-w-3xl">Start your free trial today or download the TotalLink mobile app for on-the-go scheduling and analytics.</p>
+          <div className="flex gap-4 mt-4 flex-col sm:flex-row items-center justify-center">
+            <Link href="/signup" aria-label="Start Free Trial">
+              <Button size="lg" className="bg-blue-600 hover:bg-blue-700 px-8 py-4 text-lg font-bold rounded-xl shadow-md transition-all">Start Free Trial</Button>
             </Link>
-            <ul className="text-gray-600 dark:text-gray-400 text-sm text-left mt-6 space-y-2 mx-auto max-w-xs">
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-blue-600" aria-hidden="true" />Cancel anytime</li>
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-blue-600" aria-hidden="true" />Everything included</li>
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-blue-600" aria-hidden="true" />Email & chat support</li>
-            </ul>
+            <a href="#" aria-label="Download iOS app" className="block">
+              <Button size="lg" variant="outline" className="border-blue-300 text-blue-700 px-8 py-4 text-lg rounded-xl flex gap-2 items-center">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M13.127 2.242c0 1.054-.845 1.91-1.89 1.91C11.237 2.997 12.083 2.242 13.127 2.242zM15.128 6.138c-.02.015-2.124 1.21-2.104 3.52.017 2.586 2.332 3.441 2.353 3.452-.018.054-.367 1.262-1.21 2.502-.727 1.066-1.484 2.135-2.678 2.135h-.028c-1.082 0-1.432-.686-2.682-.686-1.236 0-1.647.692-2.687.692h-.029c-1.152 0-1.887-1.075-2.61-2.137C3.236 13.003 2.218 10.302 2.2 7.999c0-2.057 1.314-3.208 2.613-3.208 1.02 0 1.716.695 2.643.695.89 0 1.53-.695 2.66-.695.97 0 1.987.526 2.612 1.447z"/></svg>
+                Download for iOS
+              </Button>
+            </a>
+            <a href="#" aria-label="Download Android app" className="block">
+              <Button size="lg" variant="outline" className="border-blue-300 text-blue-700 px-8 py-4 text-lg rounded-xl flex gap-2 items-center">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M4.293 10.707a1 1 0 010-1.414l6-6A1 1 0 0112.414 4H17a1 1 0 011 1v10a1 1 0 01-1 1h-4.586a1 1 0 01-.707-.293l-6-6z"/></svg>
+                Download for Android
+              </Button>
+            </a>
           </div>
         </div>
       </section>
 
-      {/* FAQ SECTION */}
-      <section id="faq" className="py-16 md:py-24 px-4 sm:px-8 max-w-3xl mx-auto">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-1">Frequently Asked Questions</h2>
-          <p className="text-lg text-gray-500 dark:text-gray-300">All the details you need about TotalLink in one spot.</p>
-        </div>
-        <Accordion type="single" collapsible className="w-full rounded-2xl bg-white dark:bg-[#171e2a] border border-gray-100 dark:border-gray-800 shadow-md">
-          {faqs.map((f, i) => (
-            <AccordionItem value={`faq${i}`} key={i}>
-              <AccordionTrigger className="text-lg font-semibold text-left px-6 py-4 focus-visible:ring-blue-500">{f.q}</AccordionTrigger>
-              <AccordionContent className="text-base px-6 pb-6 text-gray-700 dark:text-gray-300">{f.a}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </section>
-
-      {/* CALL TO ACTION & FOOTER */}
-      <footer className="bg-white dark:bg-[#111827] border-t border-gray-100 dark:border-gray-900 px-4 sm:px-8 pt-12 pb-10 mt-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-          <div className="flex flex-col items-center md:items-start gap-2">
-            <Link href="/" className="font-bold text-xl text-blue-700 dark:text-blue-300 tracking-tight">TotalLink</Link>
-            <span className="text-sm text-gray-500 dark:text-gray-300">© {new Date().getFullYear()} TotalLink. All rights reserved.</span>
-          </div>
-          <div className="flex flex-col md:flex-row gap-3 items-center">
-            <Link href="/privacy" className="text-gray-500 text-sm hover:text-blue-600 dark:hover:text-blue-300">Privacy Policy</Link>
-            <Link href="/terms" className="text-gray-500 text-sm hover:text-blue-600 dark:hover:text-blue-300">Terms</Link>
-            <Link href="/signin" className="text-gray-500 text-sm hover:text-blue-600 dark:hover:text-blue-300">Sign In</Link>
-            <Link href="/signup" passHref legacyBehavior>
-              <Button size="sm" className="ml-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md">Start Free Trial</Button>
-            </Link>
-          </div>
+      {/* --- Footer --- */}
+      <footer className="w-full py-8 px-6 sm:px-10 bg-gradient-to-r from-white via-blue-100/40 to-white dark:from-[#111827] dark:via-blue-800/10 dark:to-[#111827] border-t border-gray-100 dark:border-blue-950/40 mt-auto">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-gray-500 dark:text-blue-200 text-sm">
+          <span>&copy; {new Date().getFullYear()} TotalLink. All rights reserved.</span>
+          <nav className="flex gap-4 items-center">
+            <Link href="/privacy" className="hover:underline focus:underline">Privacy Policy</Link>
+            <Link href="/terms" className="hover:underline focus:underline">Terms of Service</Link>
+            <a href="mailto:support@totallink.com" className="hover:underline focus:underline">Contact</a>
+          </nav>
         </div>
       </footer>
-    </main>
-  )
+    </div>
+  );
 }
